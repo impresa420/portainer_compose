@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  portainer:
+    image: portainer/portainer-ee:sts
+    container_name: portainer
+    networks:
+      - proxy
+    labels:
+      # - "traefik.enable=true"
+      # - "traefik.http.routers.portainer.rule=Host(`portainer.paashuis.xyz`)"
+      # - "traefik.http.routers.portainer.entrypoints=https"
+      # - "traefik.http.routers.portainer.service=portainer-svc"
+      # - "traefik.http.routers.portainer.tls=true"
+      # - "traefik.http.routers.portainer.tls.certresolver=cloudflare"
+      # - "traefik.http.services.portainer-svc.loadbalancer.server.port=9443"
+      # - "traefik.http.services.portainer-svc.loadbalancer.server.scheme=https"
+    ports:
+      - "8000:8000"
+      - "9443:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /var/lib/docker/volumes/portainer_data/_data:/data
+    restart: always
+networks:
+  proxy:
+    external: true
